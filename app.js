@@ -382,7 +382,8 @@ function vignetteMot(x) { return x.c ? '<svg class="drapeau" viewBox="0 0 100 10
 /* erreur de lettre : on nomme celle qu'il a touchée, puis celle qu'il cherche */
 function confusion(voulue, prise, apres) {
   var p = partie, k = voulue + ">" + prise; p.rate++; etat.conf[k] = (etat.conf[k] || 0) + 1; sauver();
-  dire(["Ça, c'est", nomLettre(prise), "Cherche", nomLettre(voulue)], apres);
+  var v = voulue.toUpperCase();
+  dire([nomLettre(prise), LETTRES[v] ? "Touche la lettre " + v + "." : nomLettre(voulue)], apres);
 }
 function pieges(l, n) { return melanger((PROCHES[l] || "aeo").split("").filter(function (x) { return /[a-z]/.test(x); }).slice(0, Math.max(n, 3))).slice(0, n); }
 /* les lettres qu'il confond reviennent plus souvent */
@@ -444,7 +445,7 @@ function qLettresMot(niv) {
     var b = h("button", { class: "etiquette", text: c[0], onclick: function () {
       if (p.fini || b.disabled) return;
       if (c[1]) { b.disabled = true; b.classList.add("bonne"); if (--reste === 0) reussi(nomLettre(c[0])); else dire(nomLettre(c[0])); }
-      else { b.classList.remove("secoue"); void b.offsetWidth; b.classList.add("secoue"); p.rate++; dire(["Ça, c'est", nomLettre(c[0]), "Essaie encore."]); if (p.rate >= 2) b.classList.add("non"); }
+      else { b.classList.remove("secoue"); void b.offsetWidth; b.classList.add("secoue"); p.rate++; dire([nomLettre(c[0]), "Essaie encore."]); if (p.rate >= 2) b.classList.add("non"); }
     } }); boite.appendChild(b);
   });
   p.zone.appendChild(boite); consigne("Touche toutes les lettres du mot " + m + ".", ["Touche toutes les lettres.", "mot:" + x.m]);

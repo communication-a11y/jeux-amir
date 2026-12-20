@@ -97,7 +97,7 @@ var PHRASES = (function () {
     "Suis le chemin avec ton doigt.", "Commence au point vert.", "Combien y en a-t-il ?", "Où y en a-t-il le plus ?", "Où y en a-t-il le moins ?",
     "Quel nombre manque ?", "Qu'est-ce qui vient après ?", "Combien de syllabes entends-tu ?", "Qu'est-ce qui rime avec", "Qu'est-ce qui commence comme",
     "Écris ton prénom, " + PRENOM + ".", "Bravo " + PRENOM + " ! Tu as pêché un nouvel animal.", "Bonjour " + PRENOM + " ! Choisis une pirogue.",
-    "Ça, c'est", "Cherche", "Trouve la même lettre en minuscule.", "Remplis les cases.", "Touche toutes les lettres.", "Dis le nom de cette lettre, puis touche-la.",
+    "Trouve la même lettre en minuscule.", "Remplis les cases.", "Touche toutes les lettres.", "Dis le nom de cette lettre, puis touche-la.",
     "Touche une lettre pour l'entendre.", "Combien de points ?", "Voici ta mission. Trois petits jeux.", "Un jeu de fini !", "Mission finie ! Bravo " + PRENOM + " !"];
   var i, k;
   for (i = 1; i <= 10; i++) p.push("Touche le " + i + ".", "Mets " + i + (i > 1 ? " poissons" : " poisson") + " dans la pirogue.", String(i));

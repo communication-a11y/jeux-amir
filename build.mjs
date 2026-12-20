@@ -17,7 +17,12 @@ await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async ()
     await run("say", ["-v", VOIX, "-r", "150", "-o", f + ".aiff", "[[slnc 180]] " + dit(t) + " [[slnc 120]]"]);
     await run("afconvert", ["-f", "m4af", "-d", "aac", "-b", "40000", "-c", "1", f + ".aiff", f + ".m4a"]); fs.unlinkSync(f + ".aiff"); }
 }));
-const S = {}; for (const t of PHRASES) S[t] = fs.readFileSync(voix + nom(t) + ".m4a").toString("base64");
+// Voix clonée : utilisée seulement si toutes les phrases existent, pour ne jamais mélanger deux voix.
+const clone = dir + "../voix-clonee/prises/", manque = PHRASES.filter(t => !fs.existsSync(clone + nom(t) + ".wav")), complet = !manque.length;
+if (complet) { const r = [...PHRASES]; await Promise.all(Array.from({ length: 4 }, async () => { while (r.length) { const f = clone + nom(r.shift());
+  if (!fs.existsSync(f + ".m4a") || fs.statSync(f + ".m4a").mtimeMs < fs.statSync(f + ".wav").mtimeMs) await run("afconvert", ["-f", "m4af", "-d", "aac", "-b", "48000", "-c", "1", f + ".wav", f + ".m4a"]); } })); }
+console.log(complet ? "Voix clonée" : "Voix du Mac (voix clonée : il manque " + manque.length + " phrases)");
+const S = {}; for (const t of PHRASES) S[t] = fs.readFileSync((complet ? clone : voix) + nom(t) + ".m4a").toString("base64");
 const v = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
 fs.writeFileSync(dir + "sons.js", `window.VERSION="${v}";window.SONS=${JSON.stringify(S)};`);
 fs.writeFileSync(voix + "liste.txt", PHRASES.map(t => nom(t) + ".m4a\t" + t).join("\n"));
