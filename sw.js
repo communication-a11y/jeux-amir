@@ -1,5 +1,5 @@
 // Garde l'application disponible hors ligne. La version change à chaque nouvelle leçon.
-var CACHE = "amir-202612200047";
+var CACHE = "amir-202612200050";
 var FICHIERS = ["./", "index.html", "style.css", "app.js", "donnees.js", "sons.js", "manifest.webmanifest",
   "icone-192.png", "icone-512.png", "fonts/andika-400.woff2", "fonts/andika-700.woff2"];
 self.addEventListener("install", function (e) {

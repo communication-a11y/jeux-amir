@@ -6,8 +6,10 @@ fs.mkdirSync(voix, { recursive: true });
 const [P0, NUS] = new Function(fs.readFileSync(dir + "donnees.js", "utf8") + ";return [PHRASES, MOTS.map(m=>m.n.replace(/^(le |la |l')/,''))]")();
 const PHRASES = [...new Set(P0.concat(NUS))], nus = new Set(NUS);
 // Une lettre ou un mot dit tout seul est mal articulé par la voix du Mac (P, T, K, « pain »…) : on les place dans une courte phrase.
-const LET = { E: "euh", "É": "é", "Ë": "euh, tréma", T: "té" };
-const dit = t => /^lettre:/.test(t) ? "C'est la lettre " + (LET[t.slice(7)] || t.slice(7)) + "." : /^mot:/.test(t) ? "C'est le mot " + t.slice(4).toLowerCase() + "." : nus.has(t) ? "C'est le mot " + t + "." : t.replace(/(lettre )([A-Z])\./, (_, a, l) => a + (LET[l] ? (l === "E" ? ", " : "") + LET[l] : l) + ".");
+const LET = { E: "euh", "É": "é", "Ë": "euh, tréma", T: "[[slnc 120]] té" };
+const PAUSE = /^(tortue|tomate|lit|nez|manchot)$/; // une courte pause évite que le mot se colle au précédent
+const mot = m => "C'est le mot " + (PAUSE.test(m) ? "[[slnc 120]] " : "") + m + ".";
+const dit = t => /^lettre:/.test(t) ? "C'est la lettre " + (LET[t.slice(7)] || t.slice(7)) + "." : /^mot:/.test(t) ? mot(t.slice(4).toLowerCase()) : nus.has(t) ? mot(t) : t.replace(/(lettre )([A-Z])\./, (_, a, l) => a + (LET[l] ? (l === "E" ? ", " : "") + LET[l] : l) + ".");
 const nom = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) + "-" + crypto.createHash("md5").update(t).digest("hex").slice(0, 4);
 const file = [...PHRASES]; 
 await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async () => {
