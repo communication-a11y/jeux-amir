@@ -1,0 +1,2 @@
+{"name":"Les jeux d'Amir","short_name":"Amir","lang":"fr","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#f7e6c1","theme_color":"#1795a5",
+"icons":[{"src":"icone-192.png","sizes":"192x192","type":"image/png"},{"src":"icone-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
